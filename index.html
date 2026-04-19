@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chat App</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #0f172a;
+    color: white;
+}
+
+/* Pages */
+.page { display: none; padding: 15px; }
+.active { display: block; }
+
+/* Chat */
+.chat-box {
+    height: 65vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.message {
+    padding: 10px;
+    margin: 5px;
+    border-radius: 10px;
+    max-width: 70%;
+}
+
+.me { background: #22c55e; align-self: flex-end; }
+.other { background: #1e293b; align-self: flex-start; }
+
+/* Input */
+.input-box {
+    position: fixed;
+    bottom: 60px;
+    width: 100%;
+    display: flex;
+    gap: 5px;
+}
+
+input {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    outline: none;
+}
+
+button {
+    padding: 10px;
+    border: none;
+    background: #22c55e;
+    color: white;
+    cursor: pointer;
+}
+
+/* Navbar */
+.navbar {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    display: flex;
+    background: #020617;
+}
+
+.navbar button {
+    flex: 1;
+    background: none;
+    color: white;
+}
+</style>
+</head>
+
+<body>
+
+<div id="home" class="page active">
+    <h2>🏠 Bosh sahifa</h2>
+</div>
+
+<div id="chat" class="page">
+    <h2>💬 Chat</h2>
+
+    <div class="chat-box" id="chatBox"></div>
+
+    <div class="input-box">
+        <input type="text" id="msg" placeholder="Yozing...">
+        <button onclick="sendMsg()">Yubor</button>
+    </div>
+</div>
+
+<div id="profile" class="page">
+    <h2>👤 Profil</h2>
+</div>
+
+<div class="navbar">
+    <button onclick="showPage('home')">🏠</button>
+    <button onclick="showPage('chat')">💬</button>
+    <button onclick="showPage('profile')">👤</button>
+</div>
+
+<script>
+function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+}
+
+function sendMsg() {
+    let input = document.getElementById("msg");
+    let text = input.value;
+
+    if(text.trim() === "") return;
+
+    let msg = document.createElement("div");
+    msg.className = "message me";
+    msg.innerText = text;
+
+    document.getElementById("chatBox").appendChild(msg);
+
+    input.value = "";
+
+    // auto scroll
+    chatBox.scrollTop = chatBox.scrollHeight;
+
+    // fake reply
+    setTimeout(() => {
+        let reply = document.createElement("div");
+        reply.className = "message other";
+        reply.innerText = "Salom yaxshimisiz 👋";
+        document.getElementById("chatBox").appendChild(reply);
+
+        chatBox.scrollTop = chatBox.scrollHeight;
+    }, 1000);
+}
+</script>
+
+</body>
+</html>
